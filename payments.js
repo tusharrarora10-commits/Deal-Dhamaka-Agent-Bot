@@ -365,10 +365,15 @@ async function shareReceipt(batchKey){
  const tableTop=520, firstRowY=tableTop+70;
  const summaryY=firstRowY+items.length*rowH+8;
  const footerLineY=summaryY+54+46+56+80;
- const H=Math.max(1479,footerLineY+270);
+ const H=footerLineY+170;
  const canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
  const ctx=canvas.getContext("2d");if(!ctx){alert("Could not prepare receipt image.");return;}
- const navy="#081326",gold="#e8c46f",innerGold="#b8944d",muted="#c1cad8",white="#f7f5f0";
+ const themes={
+  midnight:["#081326","#f7f5f0","#e8c46f","#b8944d","#c1cad8","#122442","#e8c46f","#081326"],
+  ivory:["#fbf5e9","#263a2c","#8a6418","#c9a45a","#5d6b60","#f1e6cf","#2f4a36","#fff8e6"],
+  emerald:["#06362f","#f4fff9","#ffd36b","#5fbf9b","#b9ddd0","#0d4b40","#ffd36b","#06362f"]};
+ let pick="midnight";try{pick=localStorage.getItem("ddReceiptTheme")||pick;}catch(_){}
+ const [navy,white,gold,innerGold,muted,band,netBg,netInk]=themes[pick]||themes.midnight;
  ctx.fillStyle=navy;ctx.fillRect(0,0,W,H);
  const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);};
  rr(22,22,W-44,H-44,30);ctx.strokeStyle=gold;ctx.lineWidth=5;ctx.stroke();
@@ -378,6 +383,7 @@ async function shareReceipt(batchKey){
   ctx.font=weight+" "+size+"px "+family;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline="alphabetic";
   ctx.fillText(String(v??""),x,y);
  };
+ ctx.save();rr(42,42,W-84,446,23);ctx.fillStyle=band;ctx.fill();ctx.restore();
  // Header
  ctx.fillStyle=gold;ctx.fillRect(78,83,94,7);
  txt("Deals by TA",78,166,55,white,"700","left",serif);
@@ -388,6 +394,7 @@ async function shareReceipt(batchKey){
  // Contact details
  txt(contact.name||"Customer",80,310,36,white,"700");
  txt("WhatsApp  "+String(contact.phone||"—"),80,354,25,muted);
+ rr(790,362,196,62,31);ctx.fillStyle=netBg;ctx.fill();txt("✓ PAID",888,404,30,netInk,"700","center");
  // Payment date and time
  txt("PAYMENT DATE",80,414,20,gold,"700");txt(date,80,458,27,white);
  txt("PAYMENT TIME",560,414,20,gold,"700");txt(time,560,458,27,white);
@@ -399,7 +406,8 @@ async function shareReceipt(batchKey){
  ctx.beginPath();ctx.moveTo(78,tableTop+25);ctx.lineTo(986,tableTop+25);ctx.strokeStyle="#718096";ctx.lineWidth=1.2;ctx.stroke();
  let y=firstRowY;
  const dateFont=items.length>16?20:23, itemFont=items.length>16?21:24;
- items.forEach(it=>{
+ items.forEach((it,i)=>{
+  if(i%2===0){rr(60,y-40,944,rowH-6,12);ctx.fillStyle=band;ctx.fill();}
   const orderDate=formatPaymentDate(it.orderDate);
   const label=String(it.brandName||it.productName||"Product").trim();
   const maxChars=items.length>16?34:42;
@@ -411,10 +419,11 @@ async function shareReceipt(batchKey){
  });
  y=summaryY;
  ctx.beginPath();ctx.moveTo(78,y-18);ctx.lineTo(986,y-18);ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.stroke();
- txt("BRAND COUNT: "+calc.brandCount,80,y+12,23,gold,"700");y+=54;
+ txt("ITEMS: "+calc.brandCount,80,y+12,23,gold,"700");y+=54;
  txt("TOTAL PRODUCT AMOUNT",80,y,25,white,"400");txt(money(calc.gross),986,y,25,white,"400","right");y+=46;
  txt("Campaign support Charges",80,y,24,gold,"400");txt("− "+money(calc.charges),986,y,24,gold,"400","right");y+=56;
- txt("NET AMOUNT PAID",80,y,30,gold,"700");txt(money(calc.net),986,y,39,white,"700","right");y+=80;
+ rr(62,y-44,940,78,18);ctx.fillStyle=netBg;ctx.fill();
+ txt("NET AMOUNT PAID",80,y+6,30,netInk,"700");txt(money(calc.net),986,y+9,40,netInk,"700","right");y+=80;
  ctx.beginPath();ctx.moveTo(78,y);ctx.lineTo(986,y);ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.stroke();y+=58;
  txt("Thank you for your trust.",80,y,24,white,"400");
  txt("Deals by TA",986,y,28,gold,"italic","right",serif);y+=43;

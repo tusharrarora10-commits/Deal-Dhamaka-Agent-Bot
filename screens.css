@@ -19,3 +19,8 @@ html body .chip.on{background:#2fd3b5;color:#08111f}
  .tabbar [data-page=dashboard]{order:1}.tabbar [data-page=products]{order:2}.tabbar [data-page=send]{order:3}.tabbar [data-page=contacts]{order:4}.tabbar [data-page=payments]{order:5}
  html body .tabbar [data-page=send]{background:#ffb020!important;color:#111!important;margin-top:-18px;min-height:64px;border-radius:22px!important}
 }
+.tpl{display:grid;gap:6px;margin:10px 0}
+html body .sectionhead,html body .hero{background:linear-gradient(135deg,#2a3f8f,#6a2c8f)!important}
+html body .tiles button,html body .tiles div{background:linear-gradient(160deg,#243b6b,#1a2747)}
+html body .swipe article{background:linear-gradient(150deg,#0f5e63,#17264a)}
+html body .primary{background:linear-gradient(90deg,#ffb020,#ff7a59)!important;color:#111!important}

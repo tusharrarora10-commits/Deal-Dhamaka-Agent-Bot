@@ -86,3 +86,14 @@ function tick(){if(document.hidden)return;const d=data(),pay=(d.activity||[]).fi
   home(d,pay);finance(pay);orders(d);lists(d);share();}
 tick();setInterval(tick,1000);
 })();
+;(function(){
+  const host=document.getElementById('payments'),hist=document.getElementById('paid-history');
+  [host,hist].forEach(page=>{if(!page)return;
+    const box=document.createElement('label');box.className='vz tpl';box.textContent='Receipt design';
+    const sel=document.createElement('select');
+    [['midnight','Midnight gold'],['ivory','Ivory luxe'],['emerald','Emerald celebration']].forEach(([v,t])=>sel.add(new Option(t,v)));
+    const read=()=>{try{sel.value=localStorage.getItem('ddReceiptTheme')||'midnight';}catch(_){}};
+    read();sel.onfocus=read;sel.onchange=()=>{try{localStorage.setItem('ddReceiptTheme',sel.value);}catch(_){}};
+    box.appendChild(sel);page.children[0]?.after(box);
+  });
+})();
