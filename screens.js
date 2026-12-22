@@ -28,7 +28,7 @@ function finance(pay){
   const months=[...Array(6)].map((_,i)=>{const m=new Date();m.setDate(1);m.setMonth(m.getMonth()-5+i);
     return [m.toLocaleDateString('en-IN',{month:'short'}),sum(paid.filter(x=>{const t=new Date(x.paidAt);return t.getMonth()===m.getMonth()&&t.getFullYear()===m.getFullYear();}))];});
   const max=Math.max(1,...months.map(m=>m[1]));
-  panel('money',$('payments'),tiles([[inr(sum(pay.filter(x=>x.status==='Pending'))),'pending'],[inr(sum(paid)),'paid'],[paid.length,'paid lines']])+'<div class="vz"><h3>Paid product amount, 6 months</h3><div class="bars">'+months.map(([l,v])=>'<div><span>'+(v?inr(v):'0')+'</span><i style="height:'+v/max*75+'%"></i>'+l+'</div>').join('')+'</div></div>');
+  panel('money',$('payments'),tiles([[inr(sum(pay.filter(x=>x.status==='Pending'))),'pending'],[inr(sum(paid)),'paid'],[paid.length,'paid lines']])+'<div class="vz"><h3>Paid product amount, 6 months</h3><div class="bars">'+months.map(([l,v])=>'<div><span>'+(v?inr(v):'0')+'</span><i style="height:'+v/max*75+'%"></i>'+l+'</div>').join('')+'</div></div>',$('payments').querySelector('.group-subnav')?.nextSibling);
 }
 function orders(d){
   const s=d.shares||[],o=s.filter(x=>x.ordered).length;

@@ -1,0 +1,46 @@
+/* Dark premium theme, loaded last. Remove cred.css and cred.js to revert. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=DM+Serif+Display&display=swap');
+html body{background:#0a0a0a!important;color:#f5f5f5;font-family:'DM Sans',-apple-system,sans-serif!important}
+html body .topbar{background:#0a0a0af2!important;border-bottom:1px solid #222}
+html body h1,html body h2,html body h3,#cred .big b,#cred .r em,html body .tiles b{font-family:'DM Serif Display',Georgia,serif!important;font-weight:400!important;letter-spacing:0;color:#f5f5f5}
+html body .brandmark{width:36px;height:36px}html body .topbar .eyebrow{display:none}
+html body .hbtn{background:none!important;border:1px solid #2c2c2c;width:40px;height:44px;border-radius:0}
+html body main .card,html body main .item,html body main .empty,html body main .vz,html body main .sectionhead,html body main .hero,html body main [class*=dash-],html body main .swipe article,html body .tiles button,html body .tiles div,html body .steps div,html body #actionCenter,html body .contact-total-card,html body .modal-card{background:#141414!important;background-image:none!important;border:1px solid #262626!important;border-radius:4px!important;box-shadow:none!important;color:#f5f5f5!important}
+html body main .sectionhead{background:none!important;border:0!important;padding:18px 0!important}
+html body main [class*=dash-] *{color:inherit}
+html body main small,html body main p,html body .hint{color:#a3a3a3!important}
+html body main input,html body main select,html body main textarea{background:#101010!important;color:#fff!important;border:1px solid #333!important;border-radius:2px!important}
+html body main button.primary,html body .modal button.primary,#cred .cta{background:#f5f5f5!important;background-image:none!important;color:#000!important;border:1px solid #fff!important;border-radius:0!important;box-shadow:4px 4px 0 #555;font-weight:700;min-height:52px}
+html body main button.secondary,html body main button.mini,html body main button.small{background:none!important;color:#f5f5f5!important;border:1px solid #444!important;border-radius:0!important}
+html body .meter i,html body .bars i,html body .brand i{background:#d8b978!important}
+html body .avatar{background:#1f1f1f!important;color:#d8b978;border:1px solid #333;border-radius:50%}
+html body .ring{background:conic-gradient(#d8b978 calc(var(--p)*1%),#2a2a2a 0)}html body .ring b{background:#141414}
+html body .steps .on{background:#f5f5f5!important;color:#000!important}
+html body .tiles b{color:#d8b978}
+@media(max-width:899px){
+ html body .tabbar{left:0!important;right:0!important;bottom:0!important;border-radius:0!important;border:0!important;border-top:1px solid #222!important;background:#0a0a0a!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important}
+ html body .tabbar [data-page=send]{margin:0;min-height:48px;border-radius:0!important}
+}
+html body .tabbar svg{display:none}
+html body .tabbar button,html body .tabbar [data-page=send]{background:none!important;color:#8a8a8a!important;box-shadow:none!important}
+html body .tabbar button span{font-size:13px!important;font-weight:700}
+html body .tabbar button.active{color:#fff!important}
+html body #dashboard .dashboard-welcome,html body #today .tiles,html body #today>h3:first-child{display:none!important}
+html body #dashboard [class*=dashboard-shell]{background:none!important;border:0!important;padding:0!important}
+#cred .big{text-align:center;padding:34px 0 26px;color:#a3a3a3}#cred .big b{display:block;font-size:60px;margin:6px 0}
+#cred .cta{width:100%}
+html body #cred .r{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;padding:18px 0;background:none;border:0;border-bottom:1px solid #222;color:#f5f5f5;font:16px 'DM Sans',sans-serif}
+#cred .r small{display:block;color:#9a9a9a}#cred .r em{font-style:normal;font-size:22px}
+#more-insights{margin-top:26px}#more-insights>summary{padding:14px 0;color:#d8b978;font-weight:700}
+/* remove remaining navy styling */
+html body .topbar h1{font-size:19px!important;white-space:nowrap}
+html body main :is(.card,.item,.deal-overview-grid>div,[class*=product-status],[class*=undo],[class*=selection-head],[class*=import],[class*=safety]):not(#_):not(#__){background:#141414!important;background-image:none!important;border-color:#262626!important;border-radius:4px!important}
+html body main :is(.item,.card) div:not(.meter):not(.avatar):not(#_):not(#__){background-color:transparent!important;border-color:#262626!important}
+html body main button:not(.primary):not(.r):not(.cta):not(#_):not(#__){background:transparent!important;color:#f5f5f5!important;border:1px solid #333!important;border-radius:0!important}
+html body main :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not(#_):not(#__){background:#101010!important;border-color:#333!important}
+html body main :is(.deal-overview-grid b,.contact-total-icon):not(#_){color:#d8b978!important}
+html body .tabbar button.active:not(#_):not(#__){background:transparent!important}
+html body .meter{background:#2a2a2a!important}
+html body :is(#settings,#contacts) :is(label,div[class],section[class]):not(.meter):not(.avatar):not(#_):not(#__):not(#___){background-color:#141414!important;background-image:none!important;border-color:#262626!important;border-radius:4px!important}
+html body .meter i{background:#d8b978!important}
+html body main button:is([id*=elete],[id*=lear],[data-delete]):not(#_):not(#__):not(#___){color:#ff8a80!important;border-color:#6b2b2b!important}
