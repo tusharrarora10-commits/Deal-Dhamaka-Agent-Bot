@@ -1,0 +1,380 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Deal Dhamaka Agent</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="eyebrow">DEALS BY TA</div>
+    <h1>Deal Dhamaka Agent</h1>
+  </div>
+  <div id="accountSwitcher" class="account-switcher" aria-label="Account workspace"></div>
+  <button id="installBtn" class="iconbtn" hidden>＋</button>
+</header>
+
+<main>
+<section id="dashboard" class="page active">
+  <div class="dashboard-shell">
+    <div class="dashboard-welcome">
+      <div>
+        <div class="dashboard-kicker">DEAL DHAMAKA · CONTROL CENTRE</div>
+        <h2>Deal performance</h2>
+        <p>Your deal inventory, share value and order pipeline — in one view.</p>
+      </div>
+      <button class="primary dashboard-send" data-page="send" type="button">＋ Share a deal</button>
+    </div>
+    <div class="dashboard-periodbar">
+      <div><span class="dashboard-live-dot"></span><span id="dashboardPeriodCaption">All-time performance</span></div>
+      <label class="dashboard-period-control" for="dashboardPeriod">Period
+        <select id="dashboardPeriod" aria-label="Dashboard reporting period">
+          <option value="all" selected>All time</option>
+          <option value="today">Today</option>
+          <option value="7days">Last 7 days</option>
+          <option value="30days">Last 30 days</option>
+          <option value="month">This month</option>
+          <option value="90days">Last 90 days</option>
+        </select>
+      </label>
+    </div>
+    <div id="advancedDashboard" class="advanced-dashboard" aria-live="polite"></div>
+    <div class="dashboard-data-shortcuts">
+      <button type="button" data-page="products"><span>▦</span><b>Manage deals</b><small>Price, stock &amp; status</small></button>
+      <button type="button" data-page="contacts"><span>♙</span><b>Recipients</b><small>Contacts &amp; numbers</small></button>
+      <button type="button" data-page="tracking"><span>↗</span><b>Order tracking</b><small>Filters &amp; reporting</small></button>
+      <button type="button" data-page="settings"><span>⇧</span><b>Backup data</b><small>Export or restore</small></button>
+    </div>
+  </div>
+  <div class="dashboard-hidden-stats" aria-hidden="true">
+    <span id="contactCount">0</span><span id="productCount">0</span><span id="sentCount">0</span>
+  </div>
+</section>
+
+<section id="contacts" class="page">
+  <div class="sectionhead">
+    <div><h2>Contacts</h2><p>Names and WhatsApp numbers</p></div>
+    <div class="contact-actions"><button class="secondary" id="exportContactsExcel" type="button">Export Excel</button><button class="primary" id="addContact">＋ Add</button></div>
+  </div>
+  <div class="contact-total-card" aria-live="polite"><span class="contact-total-icon">♙</span><div><small>TOTAL CONTACTS</small><strong id="totalContactCount">0</strong></div><span class="contact-total-caption">Saved recipients</span></div>
+  <input id="contactSearch" class="search" placeholder="Search name or number">
+  <label class="contact-sort-label" for="contactSort">Sort recipients</label>
+  <select id="contactSort" class="contact-sort" aria-label="Sort recipients">
+    <option value="name">Name (A–Z)</option>
+    <option value="ordered-desc">Ordered product count (high to low)</option>
+    <option value="ordered-asc">Ordered product count (low to high)</option>
+    <option value="shared-desc">Products shared (high to low)</option>
+    <option value="shared-asc">Products shared (low to high)</option>
+  </select>
+  <p class="hint">Export Excel downloads all saved contact fields, including WhatsApp number, UPI ID, Amazon profile link and category.</p>
+  <div id="contactsList"></div>
+</section>
+
+<section id="products" class="page">
+  <div class="sectionhead">
+    <div><h2>Products</h2><p>Deals, brands, product types and links</p></div>
+    <button class="primary" id="addProduct">＋ Add</button>
+  </div>
+  <input id="productSearch" class="search" placeholder="Search product, brand or type">
+  <div id="productsList"></div>
+</section>
+
+<section id="send" class="page">
+  <div class="sectionhead">
+    <div><h2>Send WhatsApp</h2><p>Choose brand, products, then eligible contacts</p></div>
+  </div>
+  <div class="card">
+    <div class="selection-head"><h3>1. Select Brand</h3><button class="mini" id="clearSendBrand" type="button">All Brands</button></div>
+    <select id="sendBrandFilter" class="search" aria-label="Filter products by brand">
+      <option value="">All brands</option>
+    </select>
+    <p class="hint">Choose a brand first to narrow the product list and eligible contacts.</p>
+  </div>
+  <div class="card">
+    <div class="selection-head">
+      <h3>2. Select Products</h3>
+      <div><button class="mini" id="allProducts" type="button">All</button><button class="mini" id="clearProducts" type="button">Clear</button></div>
+    </div>
+    <input id="sendProductSearch" class="search" placeholder="Find product">
+    <div id="sendProducts" class="checklist"></div>
+  </div>
+  <div class="card">
+    <div class="selection-head">
+      <h3>3. Select Eligible Contacts</h3>
+      <div><button class="mini" id="allContacts" type="button">All</button><button class="mini" id="clearContacts" type="button">Clear</button></div>
+    </div>
+    <input id="sendContactSearch" class="search" placeholder="Find contact">
+    <div id="sendContacts" class="checklist"></div>
+  </div>
+  <div class="card">
+    <h3>Message Preview</h3>
+    <label>Message<textarea id="message" rows="9" placeholder="Select one contact and one product to preview a message"></textarea></label>
+    <p class="hint">For bulk sharing, the app opens one WhatsApp chat at a time. You must tap Send in WhatsApp, then return here and tap the next button.</p>
+    <div id="batchInfo" class="notice">Select contacts and products to begin.</div>
+    <button id="openNext" class="whatsapp big" disabled>Open Next WhatsApp</button>
+    <button id="resetBatch" class="secondary full">Reset Selection</button>
+  </div>
+</section>
+
+<section id="more" class="page">
+  <div class="sectionhead"><div><h2>More</h2><p>Additional tools and activity views</p></div></div>
+  <div class="more-tile-grid">
+    <button type="button" data-page="manual"><span>✎</span><b>Manual Share / Order Entry</b><small>Record offline shares and orders</small></button>
+    <button type="button" data-page="history"><span>◷</span><b>History</b><small>Review previous share activity</small></button>
+    <button type="button" data-page="tracking"><span>↗</span><b>Tracking</b><small>Brands, products and order status</small></button>
+    <button type="button" data-page="recipients"><span>♙</span><b>Recipient Activity</b><small>Individual contact timelines</small></button>
+  </div>
+</section>
+
+<section id="manual" class="page">
+  <div class="more-back"><button type="button" class="secondary" data-page="more">← More tools</button></div>
+  <div class="sectionhead"><div><h2>Manual Share &amp; Order Entry</h2><p>Record offline shares or orders without opening WhatsApp.</p></div></div>
+  <div id="manualShareHost"></div>
+</section>
+
+<section id="history" class="page">
+  <div class="more-back"><button type="button" class="secondary" data-page="more">← More tools</button></div>
+  <div class="sectionhead">
+    <div><h2>History</h2><p>Share attempts initiated from this app</p></div>
+    <button class="danger" id="clearHistory">Clear</button>
+  </div>
+  <input id="historySearch" class="search" placeholder="Search recipient name, product or brand" autocomplete="off">
+  <div id="historyList"></div>
+</section>
+
+<section id="tracking" class="page">
+  <div class="more-back"><button type="button" class="secondary" data-page="more">← More tools</button></div>
+  <div class="sectionhead">
+    <div><h2>Tracking</h2><p>Brand, product type, recipient, order status and date-wise counts</p></div>
+    <button class="secondary" id="refreshTracking">Refresh</button>
+  </div>
+
+  <div class="stats four">
+    <div class="stat"><b id="trackTotal">0</b><span>Total Shares</span></div>
+    <div class="stat"><b id="trackBrands">0</b><span>Brands</span></div>
+    <div class="stat"><b id="trackTypes">0</b><span>Product Types</span></div>
+    <div class="stat"><b id="trackRecipients">0</b><span>Recipients</span></div>
+  </div>
+
+  <div class="card tracking-filter-card">
+    <h3>Filters</h3>
+
+    <label>Brand</label>
+    <details class="multi-filter">
+      <summary>
+        <span id="brandFilterSummary">All Brands</span>
+        <span class="dropdown-arrow">▾</span>
+      </summary>
+      <div id="filterBrand" class="filter-options"></div>
+    </details>
+
+    <label>Product Type</label>
+    <details class="multi-filter">
+      <summary>
+        <span id="typeFilterSummary">All Product Types</span>
+        <span class="dropdown-arrow">▾</span>
+      </summary>
+      <div id="filterType" class="filter-options"></div>
+    </details>
+
+    <label>Recipient</label>
+    <details class="multi-filter">
+      <summary>
+        <span id="recipientFilterSummary">All Recipients</span>
+        <span class="dropdown-arrow">▾</span>
+      </summary>
+      <div id="filterRecipient" class="filter-options"></div>
+    </details>
+
+    <label>Order Status</label>
+    <select id="filterOrderStatus">
+      <option value="all">All Orders &amp; Pending</option>
+      <option value="ordered">Ordered Only</option>
+      <option value="pending">Pending Only</option>
+    </select>
+
+    <label>From date</label>
+    <input type="date" id="filterFrom">
+
+    <label>To date</label>
+    <input type="date" id="filterTo">
+
+    <button id="clearFilters" class="secondary full">Clear Filters</button>
+  </div>
+
+  <div class="card">
+    <h3>Brand-wise Count</h3>
+    <div id="brandCounts" class="report"></div>
+  </div>
+
+  <div class="card">
+    <h3>Product Type-wise Count</h3>
+    <div id="typeCounts" class="report"></div>
+  </div>
+
+  <div class="card">
+    <h3>Brand + Product Type</h3>
+    <div id="comboCounts" class="report"></div>
+  </div>
+
+  <div class="card">
+    <h3>Recipient-wise Count</h3>
+    <div id="recipientCounts" class="report"></div>
+  </div>
+
+  <div class="card">
+    <h3>Recipient Details</h3>
+    <div id="trackingDetails" class="report"></div>
+    <button id="exportTrackingCsv" class="secondary full">Export Tracking CSV</button>
+  </div>
+</section>
+
+<section id="refunds" class="page">
+  <div class="group-subnav" data-group="finance"><button data-page="payments">Payment queue</button><button data-page="paid-history">Paid History</button><button data-page="refunds" class="active">Refunds</button></div>
+  <div class="sectionhead"><div><h2>Refunds</h2><p>Review eligible shared products and mark refunds</p></div><button class="secondary" id="refreshRefunds" type="button">Refresh</button></div>
+  <div class="card refund-summary-card">
+    <h3>Refund summary</h3>
+    <div id="refundSummary" class="refund-summary-grid" aria-live="polite">
+      <div class="refund-summary-tile"><span>Total refunded</span><b>₹0</b></div>
+      <div class="refund-summary-tile"><span>Refunded records</span><b>0</b></div>
+      <div class="refund-summary-tile"><span>Ordered eligible</span><b>0</b></div>
+    </div>
+    <p class="hint">Total refunded is calculated from the amounts saved on records marked as refunded. Edit an amount in the list and it updates the total.</p>
+  </div>
+  <div class="card refund-register-card"><h3>Refund status filter</h3><label for="refundStatusFilter">Show products</label><select id="refundStatusFilter" class="search"><option value="pending" selected>Pending refunds only</option><option value="refunded">Already refunded</option><option value="all">All ordered eligible products</option></select><p class="hint">Pending refunds includes ordered, eligible records not yet marked as refunded. Choose one or more products, or select individual recipient-product records below.</p><input id="refundProductSearch" class="search" placeholder="Search product or brand"><div class="selection-head"><b id="refundProductListHeading">Pending refund products</b><div><button class="mini" id="refundSelectAllProducts" type="button">Select all</button><button class="mini" id="refundClearProducts" type="button">Clear</button></div></div><div id="refundProductList" class="checklist"></div><button id="markProductsRefunded" class="primary full" type="button">Mark selected pending products as refunded</button><p class="hint">The product-wide action marks only pending eligible records for the selected products. Already-refunded records are never re-marked.</p></div>
+  <div class="card"><h3 id="refundContactHeading">Pending refund contacts</h3><input id="refundContactSearch" class="search" placeholder="Search recipient, number or product"><div class="selection-head"><b>Select contacts</b><div><button class="mini" id="refundSelectAllContacts" type="button">Select all</button><button class="mini" id="refundClearContacts" type="button">Clear</button></div></div><div id="refundContactList"></div><button id="markContactsRefunded" class="primary full" type="button">Mark selected pending records as refunded</button><p class="hint">Select one or more pending recipient-product records to mark them refunded. Refund amount defaults to the saved unit price and can be edited.</p></div>
+</section>
+
+
+<section id="payments" class="page">
+  <div class="group-subnav" data-group="finance"><button data-page="payments" class="active">Payment queue</button><button data-page="paid-history">Paid History</button><button data-page="refunds">Refunds</button></div>
+  <div class="sectionhead">
+    <div><h2>Payments</h2><p>Import pending payments from Excel and pay using saved contact UPI IDs. Campaign support Charges are deducted once per brand/payment row.</p></div>
+  </div>
+  <div class="card">
+    <h3>1. Import Excel payment sheet</h3>
+    <p class="hint">Required columns: Contact Name, Brand Name, Pending Amount. Optional: Order Date (DD-MM-YYYY or YYYY-MM-DD) and Remarks. Duplicate rows are skipped automatically. WhatsApp number and UPI ID are taken from the matched saved contact. The app matches contact names against your saved contacts and retrieves their UPI ID.</p>
+    <label class="filelabel">Choose Excel / CSV file
+      <input id="paymentExcelFile" type="file" accept=".xlsx,.xls,.csv">
+    </label>
+    <div id="paymentImportStatus" class="hint" aria-live="polite"></div>
+    <button class="primary full" id="paymentImportBtn" type="button">Import new payment rows</button>
+    <button class="secondary full" id="paymentExportBtn" type="button">Export payment register (CSV)</button>
+    <div class="payment-register-restore">
+      <h4>Restore from exported payment register CSV</h4>
+      <p class="hint">Use this option for a CSV previously exported from Deals by TA. It restores both Pending and Paid status, saved campaign support charges, payment date and imported date. Duplicate rows are skipped.</p>
+      <label class="filelabel">Choose payment register CSV
+        <input id="paymentRegisterCsvFile" type="file" accept=".csv,text/csv">
+      </label>
+      <button class="secondary full" id="paymentRegisterImportBtn" type="button">Import / restore payment register CSV</button>
+      <div id="paymentRegisterImportStatus" class="hint" aria-live="polite"></div>
+    </div>
+    <div class="payment-data-tools">
+      <button class="secondary full" id="paymentTemplateBtn" type="button">Download blank payment Excel template (CSV)</button>
+      <button class="danger full" id="paymentClearBtn" type="button">Clear all payment data</button>
+      <p class="hint">Clear permanently removes payment queue rows, paid amounts, paid history and receipt records from this device. Contacts, products and other app data are not affected. Export a backup first.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>2. Payment summary</h3>
+    <div class="dashboard-overview-grid">
+      <div class="dash-kpi imported-total-kpi"><div class="dash-kpi-head">Total imported (Excel)</div><strong id="paymentImportedTotal" class="dash-kpi-value">₹0</strong></div>
+      <div class="dash-kpi"><div class="dash-kpi-head">Pending amount</div><strong id="paymentPendingTotal" class="dash-kpi-value">₹0</strong></div>
+      <div class="dash-kpi"><div class="dash-kpi-head">Pending entries</div><strong id="paymentPendingCount" class="dash-kpi-value">0</strong></div>
+      <div class="dash-kpi"><div class="dash-kpi-head">Paid amount</div><strong id="paymentPaidTotal" class="dash-kpi-value">₹0</strong></div>
+      <div class="dash-kpi"><div class="dash-kpi-head">Unmatched entries</div><strong id="paymentUnmatchedCount" class="dash-kpi-value">0</strong></div>
+      <div class="dash-kpi"><div class="dash-kpi-head">Campaign support Charges</div><strong id="paymentCampaignCharges" class="dash-kpi-value">₹0</strong></div>
+      <div class="dash-kpi"><div class="dash-kpi-head">Net payable</div><strong id="paymentNetPayable" class="dash-kpi-value">₹0</strong></div>
+    </div>
+  </div>
+  <div class="card payment-charge-settings">
+    <h3>Campaign support Charges — optional</h3>
+    <label class="payment-master-choice"><input type="checkbox" id="paymentChargeMaster"><span><b>Apply Campaign support Charges</b><small>Unchecked = pay full product amount. Check to apply charges to all pending brands.</small></span></label>
+    <h4>Brand-wise selection</h4>
+    <p class="hint">Select the brands from your imported Excel file that should attract charges. Unchecked brands receive the full amount. Paid records are locked.</p>
+    <div id="paymentBrandCharges" class="payment-brand-grid"></div>
+  </div>
+  <div class="card">
+    <div class="sectionhead"><div><h3>3. Payment queue</h3><p class="hint">Verify the UPI ID and net payable before opening CRED. Charges per brand row: ₹1–₹500 = ₹5; ₹501–₹1,000 = ₹10; above ₹1,000 = ₹20.</p></div>
+      <select id="paymentFilter" aria-label="Filter payments"><option value="all">All</option><option value="pending">Pending</option><option value="paid">Paid</option><option value="unmatched">Unmatched</option></select>
+    </div>
+    <input id="paymentSearch" type="search" placeholder="Search contact or brand" aria-label="Search payment queue">
+    <div class="payment-filter-row"><label>Date <input id="paymentDateFilter" type="date"></label><label>Contact <select id="paymentContactFilter"><option value="">All contacts</option></select></label></div>
+    <div id="paymentQueue"></div>
+  </div>
+</section>
+<section id="paid-history" class="page">
+  <div class="group-subnav" data-group="finance"><button data-page="payments">Payment queue</button><button data-page="paid-history" class="active">Paid History</button><button data-page="refunds">Refunds</button></div>
+  <div class="sectionhead">
+    <div><h2>Paid History</h2><p>All completed payments, grouped by contact. Open a name to view and share its receipts.</p></div>
+  </div>
+  <div class="card paid-history-card">
+    <div id="paidHistoryList" class="paid-history-list" aria-live="polite"></div>
+  </div>
+</section>
+<section id="settings" class="page">
+  <div class="sectionhead">
+    <div><h2>Data &amp; Settings</h2><p>Backup your local data</p></div>
+  </div>
+  <div class="card">
+    <button class="secondary full" id="exportData">Export Full Backup (JSON)</button>
+    <label class="filelabel">Import Backup (JSON)
+      <input type="file" id="importData" accept=".json,application/json">
+    </label>
+    <button class="secondary full" id="importCsvContacts">Import Contacts CSV</button>
+    <input type="file" id="contactsCsv" accept=".csv,text/csv" hidden>
+    <button class="secondary full" id="importCsvProducts">Import Products CSV</button>
+    <input type="file" id="productsCsv" accept=".csv,text/csv" hidden>
+    <p class="hint">Data is stored on this device/browser. Export backups regularly. Private browsing or clearing website data may erase it.</p>
+    <button class="danger full" id="resetData">Delete All Local Data</button>
+  </div>
+</section>
+</main>
+
+<nav class="tabbar" aria-label="Main navigation">
+  <button data-page="dashboard">⌂<span>Home</span></button>
+  <button data-page="contacts">♙<span>Contacts</span></button>
+  <button data-page="products">▣<span>Products</span></button>
+  <button data-page="send">↗<span>Share</span></button>
+  <button data-page="payments">₹<span>Finance</span></button>
+  <button data-page="settings">⚙<span>Settings</span></button>
+  <button data-page="more">☰<span>More</span></button>
+</nav>
+
+<div id="modal" class="modal" hidden>
+  <div class="modalbox">
+    <div class="modalhead">
+      <h3 id="modalTitle"></h3>
+      <button id="closeModal" type="button">×</button>
+    </div>
+    <form id="modalForm"></form>
+  </div>
+</div>
+
+<!-- Keep app.js first: it owns the existing dealDhamakaAgentV2 local-storage data. -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+<script src="whatsapp-enhancements.js"></script>
+<!-- One consolidated executive dashboard. Detailed filters and tables remain in Tracking. -->
+<script src="dashboard.js"></script>
+<script src="followup.js"></script>
+<script src="bulk-followups.js"></script>
+<script src="undo-redo.js"></script>
+  <script src="recipients-tab.js"></script>
+<script src="refunds.js"></script>
+<script src="enhancements.js"></script>
+<script src="product-search-autocomplete.js"></script>
+<!-- Supabase setup utility; this stage keeps local-first behavior unchanged. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="cloud-setup.js"></script>
+<script src="payments.js"></script>
+</body>
+</html>
