@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#080d18">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Deal Dhamaka Agent</title>
+<title>Deals by TA</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -15,7 +15,7 @@
 <header class="topbar">
   <div>
     <div class="eyebrow">DEALS BY TA</div>
-    <h1>Deal Dhamaka Agent</h1>
+    <h1>Deals by TA</h1>
   </div>
   <div id="accountSwitcher" class="account-switcher" aria-label="Account workspace"></div>
   <button id="installBtn" class="iconbtn" hidden>＋</button>
@@ -26,7 +26,7 @@
   <div class="dashboard-shell">
     <div class="dashboard-welcome">
       <div>
-        <div class="dashboard-kicker">DEAL DHAMAKA · CONTROL CENTRE</div>
+        <div class="dashboard-kicker">DEALS BY TA · BUSINESS COMMAND CENTRE</div>
         <h2>Deal performance</h2>
         <p>Your deal inventory, share value and order pipeline — in one view.</p>
       </div>
@@ -126,6 +126,7 @@
 <section id="more" class="page">
   <div class="sectionhead"><div><h2>More</h2><p>Additional tools and activity views</p></div></div>
   <div class="more-tile-grid">
+    <button type="button" data-page="business-suite"><span>▣</span><b>Business Suite</b><small>Orders, follow-ups, stock transfers and combined intelligence</small></button>
     <button type="button" data-page="manual"><span>✎</span><b>Manual Share / Order Entry</b><small>Record offline shares and orders</small></button>
     <button type="button" data-page="history"><span>◷</span><b>History</b><small>Review previous share activity</small></button>
     <button type="button" data-page="tracking"><span>↗</span><b>Tracking</b><small>Brands, products and order status</small></button>
@@ -319,6 +320,11 @@
     <div id="paidHistoryList" class="paid-history-list" aria-live="polite"></div>
   </div>
 </section>
+<section id="business-suite" class="page">
+  <div class="sectionhead"><div><h2>Business Suite</h2><p>Orders, customer follow-ups, stock control and business intelligence</p></div></div>
+  <div id="businessSuiteApp" class="business-suite-app"></div>
+</section>
+
 <section id="settings" class="page">
   <div class="sectionhead">
     <div><h2>Data &amp; Settings</h2><p>Backup your local data</p></div>
@@ -376,5 +382,5 @@
 <script src="supabase-config.js"></script>
 <script src="cloud-setup.js"></script>
 <script src="payments.js"></script>
-</body>
+<script src="business-suite.js"></script>\n</body>
 </html>

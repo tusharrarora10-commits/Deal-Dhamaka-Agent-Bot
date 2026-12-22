@@ -268,7 +268,7 @@ function showPage(name) {
   // Seven primary destinations. More is a hub for Manual, History, Tracking and Recipient Activity.
   const aliases = { finance: "payments", share: "send" };
   name = aliases[name] || name;
-  const morePages = ["more", "manual", "history", "tracking", "recipients"];
+  const morePages = ["more", "manual", "history", "tracking", "recipients", "business-suite"];
   const financePages = ["payments", "paid-history", "refunds"];
   const activeGroup = morePages.includes(name) ? "more" : (financePages.includes(name) ? "payments" : name);
 
@@ -282,6 +282,7 @@ function showPage(name) {
     x.classList.toggle("active", x.dataset.page === name)
   );
 
+  if (name === "business-suite" && typeof window.renderBusinessSuite === "function") window.renderBusinessSuite();
   if (name === "contacts") renderContacts();
   if (name === "products") renderProducts();
   if (name === "send") renderSendLists();
@@ -483,8 +484,11 @@ function addProduct(x) {
             ${["Amazon", "Flipkart", "Nykaa", "Myntra", "Other"].map(v => `<option ${x.platform === v ? "selected" : ""}>${v}</option>`).join("")}
           </select>
         </label>
-        <label>Allotted Quantity
-          <input name="allottedQty" type="number" min="0" step="any" required value="${esc(x.allottedQty ?? 0)}">
+        <label>TA allocated quantity
+          <input name="taAllottedQty" type="number" min="0" step="any" required value="${esc(x.accountQuantities?.ta ?? (activeAccountId === "ta" ? (x.allottedQty ?? 0) : 0))}">
+        </label>
+        <label>SD allocated quantity
+          <input name="sdAllottedQty" type="number" min="0" step="any" required value="${esc(x.accountQuantities?.sd ?? (activeAccountId === "sd" ? (x.allottedQty ?? 0) : 0))}">
         </label>
         <label>Quantity Unit
           <input name="quantityUnit" placeholder="units, pieces, packs" value="${esc(x.quantityUnit || "units")}">
@@ -507,9 +511,10 @@ function addProduct(x) {
     `,
     f => {
       const brand = f.get("brand").trim();
-      const allottedQty = Number(f.get("allottedQty"));
-      if (!Number.isFinite(allottedQty) || allottedQty < 0) {
-        alert("Enter a valid allotted quantity."); return;
+      const taAllottedQty = Number(f.get("taAllottedQty"));
+      const sdAllottedQty = Number(f.get("sdAllottedQty"));
+      if (![taAllottedQty, sdAllottedQty].every(n => Number.isFinite(n) && n >= 0)) {
+        alert("Enter valid non-negative quantities for both TA and SD."); return;
       }
       const types = f.getAll("variantProductType");
       const prices = f.getAll("variantPrice");
@@ -533,7 +538,8 @@ function addProduct(x) {
         platform: f.get("platform"),
         link: primary.link,
         links,
-        allottedQty,
+        accountQuantities: { ta: taAllottedQty, sd: sdAllottedQty },
+        allottedQty: activeAccountId === "ta" ? taAllottedQty : sdAllottedQty,
         quantityUnit: f.get("quantityUnit").trim() || "units",
         dealStartDate: f.get("dealStartDate") || "",
         dealEndDate: f.get("dealEndDate") || "",
@@ -950,7 +956,12 @@ function renderProducts() {
               <p><b>Deal dates:</b> ${esc(product.dealStartDate || "Not set")} → ${esc(product.dealEndDate || "No end date")}</p>
 
               <p>
-                <b>Allotted:</b>
+                <b>TA:</b> ${formatQuantity(product.accountQuantities?.ta ?? product.allottedQty ?? 0)}
+                · <b>SD:</b> ${formatQuantity(product.accountQuantities?.sd ?? 0)}
+                · <b>Combined:</b> ${formatQuantity((Number(product.accountQuantities?.ta ?? product.allottedQty ?? 0) || 0) + (Number(product.accountQuantities?.sd ?? 0) || 0))} ${esc(t.unit)}
+              </p>
+              <p>
+                <b>${activeAccountId.toUpperCase()} allotted:</b>
                 ${formatQuantity(t.allotted)} ${esc(t.unit)}
                 · <b>Shared:</b> ${t.shared}
                 · <b>Ordered:</b> ${t.ordered}
@@ -2665,6 +2676,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 window.addEventListener("deal-dhamaka-data-updated", () => {
   const activePage = document.querySelector(".page.active")?.id || "dashboard";
   load();
+  if (activePage === "business-suite" && typeof window.renderBusinessSuite === "function") window.renderBusinessSuite();
   if (activePage === "contacts") renderContacts();
   else if (activePage === "products") renderProducts();
   else if (activePage === "send") renderSendLists();
